@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>My Digital Portfolio</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+
+    body {
+
+      background: #2e2e2e;
+
+      color: #eee;
+
+      font-family: Arial, sans-serif;
+
+      margin: 0;
+
+      padding: 0;
+
+      min-height: 100vh;
+
+    }
+
+    .container {
+
+      max-width: 450px;
+
+      margin: 40px auto 20px auto;
+
+      padding: 20px;
+
+      background: #121212;
+
+      border-radius: 14px;
+
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+
+    }
+
+    h1 {
+
+      color: #3b82f6;
+
+      font-size: 2em;
+
+      margin-bottom: 5px;
+
+      text-align: center;
+
+    }
+
+    h2 {
+
+      color: #60a5fa;
+
+      font-size: 1.2em;
+
+      margin-bottom: 18px;
+
+      text-align: center;
+
+      font-weight: normal;
+
+    }
+
+    section {
+
+      background: #222;
+
+      border-radius: 10px;
+
+      padding: 16px 18px 12px 18px;
+
+      margin-bottom: 18px;
+
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+
+      text-align: left;
+
+    }
+
+    section h3 {
+
+      color: #3b82f6;
+
+      margin: 0 0 7px 0;
+
+      font-size: 1.08em;
+
+    }
+
+    ul {
+
+      padding-left: 22px;
+
+    }
+
+    label {
+
+      text-align: left;
+
+      display: block;
+
+      margin-bottom: 5px;
+
+      color: #aaa;
+
+    }
+
+    input, textarea {
+
+      width: 100%;
+
+      padding: 9px;
+
+      border: none;
+
+      border-radius: 6px;
+
+      background: #292929;
+
+      color: #fff;
+
+      margin-bottom: 14px;
+
+      font-size: 1em;
+
+      resize: vertical;
+
+    }
+
+    input:focus, textarea:focus {
+
+      outline: 2px solid #3b82f6;
+
+      background: #202124;
+
+    }
+
+    button {
+
+      width: 100%;
+
+      background: #3b82f6;
+
+      color: #fff;
+
+      font-weight: bold;
+
+      padding: 12px 0;
+
+      border: none;
+
+      border-radius: 25px;
+
+      cursor: pointer;
+
+      font-size: 1em;
+
+      transition: background 0.2s;
+
+    }
+
+    button:hover {
+
+      background: #2563eb;
+
+    }
+
+    #form-status {
+
+      color: #60a5fa;
+
+      font-style: italic;
+
+      text-align: center;
+
+    }
+
+    /* Responsive Design */
+
+    @media (max-width: 480px) {
+
+      .container {
+
+        max-width: 97vw;
+
+        margin: 10px 1vw;
+
+        padding: 7vw 2vw;
+
+      }
+
+      section {
+
+        padding: 5vw 5vw 3vw 5vw;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>My Digital Portfolio</h1>
+
+    <h2>Sara Thareen V</h2>
+
+    <section id="about">
+
+      <h3>About Me</h3>
+
+      <p>
+
+        Hi, I'm Sara. I love expressing myself through calligraphy and drawing. I also have a basic knowledge of HTML and Python, which helps me explore technology and create digital projects. I’m eager to learn and grow creatively and professionally. I believe in keeping a healthy balance between work and life while following my passions.
+
+      </p>
+
+    </section>
+
+    <section id="skills">
+
+      <h3>My Skills</h3>
+
+      <ul>
+
+        <li>Calligraphy</li>
+
+        <li>Drawing</li>
+
+        <li>HTML (basic)</li>
+
+        <li>Python (basic)</li>
+
+      </ul>
+
+    </section>
+
+    <section id="hobbies">
+
+      <h3>My Hobbies</h3>
+
+      <ul>
+
+        <li>Watching horror movies</li>
+
+        <li>Watching Kdramas</li>
+
+        <li>Playing games</li>
+
+      </ul>
+
+    </section>
+
+    <section id="projects">
+
+      <h3>My Projects</h3>
+
+      <p>This portfolio is my first project.</p>
+
+    </section>
+
+    <section id="contact">
+
+      <h3>Contact Me</h3>
+
+      <form id="contact-form">
+
+        
+
+        <input type="text" name="name" placeholder="Your Name" required />
+
+      
+
+        <input type="email" name="email" placeholder="Your Email" required />
+
+       
+
+        <textarea name="message" placeholder="Your Message" rows="3" required></textarea>
+
+        
+
+        <button type="submit">Send</button>
+
+      </form>
+
+      <div id="form-status"></div>
+
+    </section>
+
+  </div>
+
+  <script>
+
+    const form = document.getElementById('contact-form');
+
+    const status = document.getElementById('form-status');
+
+    form.addEventListener('submit', function(e) {
+
+      e.preventDefault();
+
+      const name = form.name.value.trim();
+
+      const email = form.email.value.trim();
+
+      const message = form.message.value.trim();
+
+      if (!name || !email || !message) {
+
+        status.style.color = '#ff6e6e';
+
+        status.textContent = 'Please fill out all fields.';
+
+        return;
+
+      }
+
+      status.style.color = '#60a5fa';
+
+      status.textContent = 'Thanks for your message! I will reply soon.';
+
+      form.reset();
+
+    });
+
+  </script>
+
+</body>
+
+</html>
